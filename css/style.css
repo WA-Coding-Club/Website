@@ -1,0 +1,760 @@
+html {
+  --edge-padding: 13.5%;
+  --page-color: #000000;
+}
+html {
+  background: var(--page-color);
+  overscroll-behavior: none !important;
+  overflow-x: hidden;
+}
+body {
+  padding: 0px !important;
+  margin: 0px !important;
+  position: relative;
+  overscroll-behavior: none !important;
+  overflow-x: hidden;
+}
+
+button {
+  background: none !important;
+  border: none !important;
+  
+}
+@font-face {
+  font-family: 'Figtree';
+  src: url(../assets/fonts/Figtree-VariableFont_wght.ttf) format('truetype');
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url(../assets/fonts/Poppins-SemiBold.ttf) format('truetype');
+  font-style: normal;
+  font-weight: 600;
+}
+
+* {
+  padding: 0px;
+  margin: 0px;
+}
+
+.blob {
+  position: absolute;
+  z-index: -5;
+}
+
+#tl {
+  /* width: 850.66px;
+  height: 817.03px; */
+  left: 0;
+  top: 0;
+}
+#ml {
+  left: 0;
+  top: 45dvh;
+}
+#tr {
+  right: 0;
+  top: 0;
+}
+#br {
+  right: 0;
+  bottom: 0;
+}
+
+#page-background {
+  /* Background */
+  height: 100%;
+  position: absolute;
+  width: 100vw;
+  height: max(160dvh, 100vw);
+  /* left: 50%; */
+  /* transform: translateX(-50%); */
+  bottom: 0px;
+
+  /* Background */
+
+  background: linear-gradient(170.77deg, #000000 -20%, #000000 19.4%, rgba(0, 0, 0, 0.2) 101.88%), url(../assets/images/WA-Background.webp);
+  background-size: cover;
+  background-position: bottom;
+  background-repeat: no-repeat;
+  z-index: -10;
+  
+
+}
+
+#page-background::after {
+  content: "";               /* required */
+  position: absolute;        /* position relative to parent */
+  top: -5px;                    /* at the top of the div */
+  left: 0;
+  width: 100%;               /* full width */
+  height: 10px;               /* thickness of black bar */
+  background: black;         /* black bar */
+  z-index: 2;                /* on top of background */
+}
+/* 
+
+Nav Styles
+
+*/
+
+nav {
+  /* Auto layout */
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  isolation: isolate;
+
+  position: fixed;
+
+  left: calc(50% - 100vw/2);
+  top: 0px;
+
+  width: 100vw;
+  height: 82px;
+
+  background: radial-gradient(40.55% 36.88% at 50% 50%, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.05) 100%) /* warning: gradient uses a rotation that is not supported by CSS and may not behave as expected */, linear-gradient(360deg, rgba(0, 0, 0, 0) 0%, rgba(102, 102, 102, 0.2) 100%);
+  backdrop-filter: blur(3px);
+  z-index: 999;
+  /* Note: backdrop-filter has minimal browser support */
+}
+
+#nav-home > div {
+  
+  background: url(../assets/images/Nav-Logo-Default.svg) no-repeat center/contain;
+  /* Logo */
+
+  position: absolute;
+  width: 49px;
+  height: 40px;
+  left: 30px;
+  top: calc(50% - 40px/2);
+
+  opacity: 0.8;
+
+  transition: all 0.2s ease-out;
+
+  z-index: 2;
+  /* Inside auto layout */
+}
+#nav-home > div:hover {
+
+  /* Logo */
+
+  position: absolute;
+  top: calc(50% - 44px/2) !important;
+
+  opacity: 1;
+
+  /* Inside auto layout */
+}
+
+/* #nav-login {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+} */
+
+/* #nav-login:hover {
+  cursor: not-allowed;
+  
+} */
+#nav-login > div {
+  width: 71px;
+  height: 70px;
+  background: url(../assets/images/Account-Icon.svg);
+  position: absolute;
+
+
+
+  right: 10px;
+  top: calc(50% - 70px/2);
+
+  opacity: 0.65;
+
+  z-index: 2;
+
+}
+
+#nav-login > div:hover {
+  cursor: not-allowed;
+}
+nav ul {
+  /* Auto layout */
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 23px var(--edge-padding);
+  /* gap: 10px; */
+  isolation: isolate;
+  margin: 0px;
+
+  /* /* Inside auto layout */
+  /* flex: none;
+  order: 0;
+  flex-grow: 1;
+  z-index: 0; */
+}
+nav li {
+  /* Auto layout */
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 4px 10px 6px;
+  /* width: 67px;
+  height: 30px; */
+
+
+  /* /* Inside auto layout */
+  /* flex: none;
+  order: 0;
+  flex-grow: 0;
+  z-index: 0; */
+
+}
+nav li a {
+  /* Text */
+
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 17.5px;
+  line-height: 20px;
+
+  background: linear-gradient(180deg, rgba(210, 219, 255, 0.9) 0%, rgba(220, 162, 162, 0.81) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  /* text-fill-color: transparent; */
+
+  opacity: 0.5;
+  text-shadow: 0px 0px 4px rgba(255, 255, 255, 0.4);
+
+  /* Prevent text selection */
+  user-select: none;
+  -webkit-user-select: none; /* Safari/Chrome */
+  -moz-user-select: none;    /* Firefox */
+  -ms-user-select: none;     /* IE/Edge */
+
+
+  transition: opacity 0.2s ease-out, background 0.2s ease-out, text-shadow 0.2s ease-out;
+}
+nav li:not(.active) a:hover {
+  /* Text */
+
+  background: linear-gradient(180deg, #FFFFFF 0%, #E2C0C0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 1;
+  text-shadow: 0px 0px 15px rgba(255, 255, 255, 0.6);
+}
+
+nav li.active a {
+  background: linear-gradient(180deg, #FFFFFF 0%, #E2C0C0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 1;
+  text-shadow: 0px 0px 15px rgba(255, 255, 255, 0.6);
+}
+
+/* 
+
+Hero Styles
+
+*/
+
+
+main {
+  margin: 0px var(--edge-padding);
+}
+
+section#hero-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100vh;
+  height: 100dvh;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding-top: calc(82px + 18dvh);
+  padding-bottom: 8dvh;
+}
+
+#hero-container {
+  /* Hero */
+
+  /* Auto layout */
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  box-sizing: border-box;
+  padding: 0px 10px;
+  gap: 10px;
+
+  /* width: 932px; */
+  width: 100%;
+  /* height: 64.5vh; */
+
+
+  /* Inside auto layout */
+  /* flex: none;
+  order: 0;
+  align-self: stretch;
+  flex-grow: 0; */
+
+}
+
+#hero-text-container {
+  /* Hero Text */
+
+  /* Auto layout */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  isolation: isolate;
+  
+  margin: 0 auto;
+  width: 50%;
+  height: 100%;
+}
+
+#hero-text-container h2 {
+  /* WORCESTER ACADEMY */
+
+  /* width: 315px;
+  height: 68px; */
+
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 600;
+  font-size: 31px;
+  line-height: 115%;
+
+  background: linear-gradient(328.53deg, #FF8E9F 13.29%, #782431 79.74%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  /* text-fill-color: transparent; */
+
+  text-shadow: 0px 0px 4.2px #782431;
+}
+
+
+#hero-text-container h1 {
+  /* Coding Club */
+
+  /* width: 335px;
+  height: 220px; */
+  margin-top: 15px;
+
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 300;
+  font-size: 108px;
+  line-height: 115%;
+  text-align: center;
+
+  background: linear-gradient(305.69deg, #C3C3C3 9.56%, #FFFFFF 41.03%, #FFE7A0 71.25%, #7D3219 95.68%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  /* text-fill-color: transparent; */
+
+  text-shadow: 0px 0px 40px rgba(255, 200, 208, 0.6);
+}
+
+
+#hero-text-container p {
+  /* For WA’s Computer Science needs. */
+
+  /* position: absolute;
+  height: 23px;
+  left: 74px;
+  top: 480px; */
+  margin-left: 70px;
+  margin-top: 30px;
+
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 23px;
+  /* identical to box height */
+
+  background: linear-gradient(54.71deg, rgba(217, 172, 172, 0.9) -250.94%, #FFFFFF 292.38%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  /* text-fill-color: transparent; */
+
+  opacity: 0.9;
+  text-shadow: 0px 0px 15px rgba(255, 255, 255, 0.4);
+}
+
+#hero-graphic-container {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+section#body-section {
+  /* Auto layout */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  /* padding: 22vh 0px 0px; */
+  gap: 20px;
+
+  width: 100%;
+  padding: 3vh 0;
+  padding-bottom: 16vh;
+
+
+  /* Inside auto layout */
+  /* flex: none;
+  order: 1;
+  align-self: stretch;
+  flex-grow: 0; */
+}
+
+#cards-container {
+  /* padding: 3dvh 10px; */
+  height: 40dvh;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.card {
+
+  box-sizing: border-box;
+
+  /* Auto layout */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5% 0px 0px;
+  gap: 10%;
+  isolation: isolate;
+
+  position: relative;
+  width: 290px;
+  height: 385px;
+
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0.62%, #000000 45.67%, rgba(0, 0, 0, 0.6) 100%);
+  box-shadow: 0px 10px 25px 8px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(4px);
+  /* Note: backdrop-filter has minimal browser support */
+  border-radius: 40px;
+
+}
+
+.card-header {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -35%); 
+
+  /* Header */
+
+  /* Auto layout */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 36px;
+  isolation: isolate;
+
+  background: linear-gradient(306.07deg, #C3C3C3 -68.26%, #FFFFFF -8.68%, #FFE7A0 25.81%, #F8B794 43.84%, #FFE7A0 61.87%, #7D3219 94.8%), linear-gradient(290.97deg, rgba(119, 19, 44, 0.9) 12.82%, rgba(166, 77, 52, 0.9) 48.81%, rgba(255, 254, 189, 0.9) 124.55%);
+  box-shadow: 0px 0px 10px 5px rgba(0, 0, 0, 0.15);
+  border-radius: 30px;
+
+  /* Inside auto layout */
+  /* flex: none;
+  order: 2;
+  flex-grow: 0;
+  z-index: 2; */
+
+}
+
+.card-header > h3 {
+  /* Header */
+  text-wrap: nowrap;
+
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 27px;
+  /* identical to box height */
+
+  background: linear-gradient(0deg, #FFFFFF, #FFFFFF), linear-gradient(146.45deg, #FFE7A0 -27.19%, #FFFFFF 80.07%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  /* text-fill-color: transparent; */
+
+  text-shadow: 0px 0px 10px rgba(125, 50, 25, 0.3);
+
+  /* Inside auto layout */
+  /* flex: none;
+  order: 1;
+  flex-grow: 0;
+  z-index: 1; */
+}
+
+
+
+.header-ellipse {
+  position: absolute;
+  height: 28px;
+  left: 25px;
+  right: 25px;
+  top: calc(50% - 28px/2);
+
+  background: #994422;
+  opacity: 0.8;
+  filter: blur(11.5px);
+
+  /* flex: none;
+  order: 0;
+  flex-grow: 0; */
+  z-index: -1;
+
+  /* This makes it round (ellipse-like) */
+  border-radius: 50%;
+}
+
+.card-image {
+  height: 160px;
+  width: 160px;
+}
+.card-image > img {
+  width: 168px;
+  height: 150px;
+}
+
+.card-text {
+  /* Text */
+
+  /* Auto layout */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0px 20px;
+  gap: 10px;
+
+  box-sizing: border-box;
+  width: 100%;
+
+
+  /* Inside auto layout */
+  flex: none;
+  order: 1;
+  align-self: stretch;
+  flex-grow: 0;
+  z-index: 1;
+}
+
+.card-text > p {
+  /* Text */
+
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 130%;
+  text-align: center;
+
+  color: #FFFFFF;
+
+  box-sizing: border-box;
+  width: 100%;
+
+  /* Inside auto layout */
+
+}
+
+.card-text > p > span {
+    /* Text */
+
+  background: linear-gradient(90deg, #FFE7A0 20%, #77132C 150%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  /* text-fill-color: transparent; */
+
+}
+.card-text > p > span.pink-span {
+  background: linear-gradient(90deg, #FFE7A0 -50%, #FF00B2 150%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+footer {
+  /* Footer */
+
+  /* Auto layout */
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  height: 125px;
+
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  /* Note: backdrop-filter has minimal browser support */
+
+  /* Inside auto layout */
+  flex: none;
+  order: 3;
+  align-self: stretch;
+  flex-grow: 0;
+  z-index: 3;
+}
+
+footer > #footer-contents {
+  /* Frame 6 */
+
+  /* Auto layout */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 15px 0px 12px;
+  gap: 10px;
+
+
+  height: 100%;
+  box-sizing: border-box;
+
+
+  /* Inside auto layout */
+  flex: none;
+  order: 0;
+  align-self: stretch;
+  flex-grow: 0;
+
+}
+footer > #footer-contents > #footer-text {
+  /* Frame 7 */
+
+  /* Auto layout */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  gap: 6px;
+
+
+  /* Inside auto layout */
+  /* flex: none;
+  order: 1;
+  flex-grow: 0; */
+}
+#footer-text p:first-child {
+  /* Worcester Academy Coding Club */
+
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 19px;
+
+  color: #F9F9F9;
+
+  opacity: 0.9;
+
+  /* Inside auto layout */
+}
+#footer-text p:last-child {
+  /* 2025 */
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 17px;
+  /* identical to box height */
+
+  color: #DFDFDF;
+
+  opacity: 0.8;
+}
+
+#whoops {
+  display: none;
+}
+
+@media (max-width: 1200px) {
+  #cards-container {
+    flex-direction: column;
+    height: auto;
+    gap: 40px;
+    align-items: center;
+  }
+  .card {
+    width: auto;
+    flex-direction: row;
+    padding: 42px 40px 0px 40px;
+    height: auto;
+  }
+  .card:nth-child(even) {
+    flex-direction: row-reverse !important;
+  }
+  .card-text {
+    width: auto;
+    padding-bottom: 15px;
+  }
+}
+@media (max-width: 1060px) {
+  #hero-graphic-container {
+    display: none;
+  }
+  #hero-text-container {
+    width: 100%;
+    padding: 0 5vw;
+  }
+  #hero-text-container > p {
+    margin-left: 130px !important;
+  }
+}
+@media (max-width: 640px), (max-height: 700px) {
+  #whoops {
+    display: block;
+    z-index: 10;
+    position: absolute;
+    top: 40%;
+    left: 10%;
+    right: 10%;
+    font-size: 30px;
+    color: white;
+    font-family: 'Figtree';
+  }
+  body {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+  }
+  nav, main, footer {
+    display: none !important;
+  }
+}
